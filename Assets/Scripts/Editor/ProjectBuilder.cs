@@ -391,7 +391,7 @@ public static class ProjectBuilder
         settings.SoundSlider = MakeSlider(panel, "SoundSlider", "settings.sound", new Vector2(0f, 250f), 0f, 1f, 0.8f, "0.00");
         settings.MusicSlider = MakeSlider(panel, "MusicSlider", "settings.music", new Vector2(0f, 180f), 0f, 1f, 0.6f, "0.00");
         settings.ResolutionDropdown = MakeDropdown(panel, "ResolutionDropdown", "settings.resolution", new Vector2(0f, 105f),
-            new[] { "1920 x 1080", "1600 x 900", "1280 x 720" });
+            new[] { "1920 x 1080", "1600 x 900", "1280 x 720", "2560 x 1440", "3840 x 2160" });
         settings.SensitivitySlider = MakeSlider(panel, "SensitivitySlider", "settings.sensitivity", new Vector2(0f, 30f), 0.1f, 5f, 1.5f, "0.00");
 
         var controlsRow = RP("ControlsRow", panel, Center, new Vector2(0f, -45f), new Vector2(840f, 56f));
