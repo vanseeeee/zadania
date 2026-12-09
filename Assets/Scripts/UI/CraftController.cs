@@ -16,6 +16,7 @@ public class CraftController : MonoBehaviour
 
     public void ShowSection(int index)
     {
+        if (Sections == null || index < -1 || index >= Sections.Length) return;
         // Pressing the same category again hides it, just like the anvil panel.
         if (index == currentSection)
         {
@@ -35,6 +36,8 @@ public class CraftController : MonoBehaviour
 
     public void HideAllSections()
     {
+        if (Sections == null) return;
+        currentSection = -1;
         for (int i = 0; i < Sections.Length; i++)
         {
             if (Sections[i] != null) Sections[i].SetActive(false);
@@ -59,6 +62,11 @@ public class CraftController : MonoBehaviour
 
     public void ShowDetail(GameObject panel)
     {
+        if (panel != null && panel.activeSelf)
+        {
+            panel.SetActive(false);
+            return;
+        }
         HideAllDetails();
         if (panel != null) panel.SetActive(true);
     }

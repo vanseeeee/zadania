@@ -382,7 +382,7 @@ public static class ProjectBuilder
     private static RectTransform BuildSettingsPanel(Transform parent, MenuController menu, SettingsController settings)
     {
         var panel = RP("SettingsPanel", parent, Center, Vector2.zero, new Vector2(1020f, 820f));
-        Img(panel, "PanelBrown", PanelTint);
+        Img(panel, "PanelBrown", PanelTint).raycastTarget = true;
         panel.gameObject.SetActive(false);
 
         var title = RP("Title", panel, Center, new Vector2(0f, 350f), new Vector2(900f, 70f));
@@ -391,7 +391,7 @@ public static class ProjectBuilder
         settings.SoundSlider = MakeSlider(panel, "SoundSlider", "settings.sound", new Vector2(0f, 250f), 0f, 1f, 0.8f, "0.00");
         settings.MusicSlider = MakeSlider(panel, "MusicSlider", "settings.music", new Vector2(0f, 180f), 0f, 1f, 0.6f, "0.00");
         settings.ResolutionDropdown = MakeDropdown(panel, "ResolutionDropdown", "settings.resolution", new Vector2(0f, 105f),
-            new[] { "1920 x 1080", "1600 x 900", "1280 x 720" });
+            new[] { "1920 x 1080", "1600 x 900", "1280 x 720", "2560 x 1440", "3840 x 2160" });
         settings.SensitivitySlider = MakeSlider(panel, "SensitivitySlider", "settings.sensitivity", new Vector2(0f, 30f), 0.1f, 5f, 1.5f, "0.00");
 
         var controlsRow = RP("ControlsRow", panel, Center, new Vector2(0f, -45f), new Vector2(840f, 56f));
@@ -421,7 +421,7 @@ public static class ProjectBuilder
     private static RectTransform BuildMapSettingsPanel(Transform parent, MenuController menu)
     {
         var panel = RP("MapSettingsPanel", parent, Center, Vector2.zero, new Vector2(980f, 900f));
-        Img(panel, "PanelBrown", PanelTint);
+        Img(panel, "PanelBrown", PanelTint).raycastTarget = true;
         panel.gameObject.SetActive(false);
 
         var title = RP("Title", panel, Center, new Vector2(0f, 385f), new Vector2(900f, 64f));
@@ -549,7 +549,7 @@ public static class ProjectBuilder
         OnClick(anvilButton, controller.ToggleCraft);
 
         // Craft category buttons (bottom right)
-        var categories = RP("CraftCategories", hud, new Vector2(1f, 0f), new Vector2(-210f, 310f), new Vector2(320f, 226f));
+        var categories = RP("CraftCategories", craft.transform, new Vector2(1f, 0f), new Vector2(-210f, 310f), new Vector2(320f, 226f));
         Img(categories, "PanelBrown", PanelTint);
         string[] categoryIcons = { "Icon147", "Icon110", "Icon140", "Icon89", "Icon113", "Icon162" };
         string[] categoryKeys = { "section.tools", "section.weapons", "section.food", "section.buildings", "section.misc", "section.clothing" };
@@ -596,7 +596,7 @@ public static class ProjectBuilder
         var controller = craftRoot.gameObject.AddComponent<CraftController>();
 
         var sectionPanel = RP("SectionPanel", craftRoot, Center, new Vector2(-180f, -40f), new Vector2(540f, 540f));
-        Img(sectionPanel, "PanelBrown", PanelTint);
+        Img(sectionPanel, "PanelBrown", PanelTint).raycastTarget = true;
         var holder = Full("SectionHolder", sectionPanel);
 
         var detailContainer = RP("DetailContainer", craftRoot, Center, new Vector2(-720f, -40f), new Vector2(400f, 350f));
@@ -771,7 +771,7 @@ public static class ProjectBuilder
     private static RectTransform BuildDetailPanel(RectTransform parent, ItemDef item, CraftController controller)
     {
         var panel = Full("Detail_" + item.Name.Replace(" ", ""), parent);
-        Img(panel, "PanelBrownLight", PanelTint);
+        Img(panel, "PanelBrownLight", PanelTint).raycastTarget = true;
         panel.gameObject.SetActive(false);
 
         var title = RP("ItemName", panel, Center, new Vector2(30f, 130f), new Vector2(300f, 48f));
@@ -898,6 +898,7 @@ public static class ProjectBuilder
         slider.direction = Slider.Direction.LeftToRight;
         slider.minValue = min;
         slider.maxValue = max;
+        slider.wholeNumbers = format == "0";
         slider.value = value;
 
         var readout = sliderRt.gameObject.AddComponent<SliderReadout>();
