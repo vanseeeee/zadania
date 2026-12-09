@@ -10,16 +10,19 @@ public class GameController : MonoBehaviour
     public string NewGameScene = "Game";
 
     private bool paused;
+    private bool gameOver;
 
     private void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (Input.GetKeyDown(KeyCode.C) && !paused && !gameOver) ToggleCraft();
+        if (!Input.GetKeyDown(KeyCode.Escape) || gameOver) return;
         if (paused) Resume();
-        else if (PausePanel != null && PausePanel.activeSelf == false) TogglePause();
+        else TogglePause();
     }
 
     public void TogglePause()
     {
+        if (gameOver) return;
         paused = !paused;
         if (PausePanel != null) PausePanel.SetActive(paused);
         Time.timeScale = paused ? 0f : 1f;
@@ -35,17 +38,27 @@ public class GameController : MonoBehaviour
     public void ToggleCraft()
     {
         if (CraftRoot == null) return;
-        CraftRoot.SetActive(!CraftRoot.activeSelf);
+        bool opening = !CraftRoot.activeSelf;
+        CraftRoot.SetActive(opening);
+        if (opening)
+        {
+            var craft = CraftRoot.GetComponent<CraftController>();
+            if (craft != null) craft.ShowSection(0);
+        }
     }
 
     public void ShowGameOver()
     {
+        gameOver = true;
+        paused = false;
+        if (PausePanel != null) PausePanel.SetActive(false);
         if (GameOverPanel != null) GameOverPanel.SetActive(true);
         Time.timeScale = 0f;
     }
 
     public void HideGameOver()
     {
+        gameOver = false;
         if (GameOverPanel != null) GameOverPanel.SetActive(false);
         Time.timeScale = 1f;
     }
