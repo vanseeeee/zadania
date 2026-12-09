@@ -549,7 +549,7 @@ public static class ProjectBuilder
         OnClick(anvilButton, controller.ToggleCraft);
 
         // Craft category buttons (bottom right)
-        var categories = RP("CraftCategories", hud, new Vector2(1f, 0f), new Vector2(-210f, 310f), new Vector2(320f, 226f));
+        var categories = RP("CraftCategories", craft.transform, new Vector2(1f, 0f), new Vector2(-210f, 310f), new Vector2(320f, 226f));
         Img(categories, "PanelBrown", PanelTint);
         string[] categoryIcons = { "Icon147", "Icon110", "Icon140", "Icon89", "Icon113", "Icon162" };
         string[] categoryKeys = { "section.tools", "section.weapons", "section.food", "section.buildings", "section.misc", "section.clothing" };
@@ -898,6 +898,7 @@ public static class ProjectBuilder
         slider.direction = Slider.Direction.LeftToRight;
         slider.minValue = min;
         slider.maxValue = max;
+        slider.wholeNumbers = format == "0";
         slider.value = value;
 
         var readout = sliderRt.gameObject.AddComponent<SliderReadout>();
