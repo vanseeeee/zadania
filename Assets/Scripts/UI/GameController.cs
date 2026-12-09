@@ -43,7 +43,12 @@ public class GameController : MonoBehaviour
         if (opening)
         {
             var craft = CraftRoot.GetComponent<CraftController>();
-            if (craft != null) craft.ShowSection(0);
+            if (craft != null)
+            {
+                craft.HideAllSections();
+                craft.HideAllDetails();
+                craft.ShowSection(0);
+            }
         }
     }
 
